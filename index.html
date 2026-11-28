@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aster — AI agents that handle the busywork</title>
+  <meta name="description" content="Aster connects your inbox, docs and CRM to one AI agent that drafts, files and follows up — and waits for your approval before anything goes out." />
+  <meta name="theme-color" content="#06070B" />
+  <meta property="og:title" content="Aster — AI agents that handle the busywork" />
+  <meta property="og:description" content="Describe the task. Aster does the steps. You approve." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306070B'/%3E%3Cpath d='M16 5c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z' fill='%238EA2FF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-medium focus:text-[rgb(var(--base))]">Skip to content</a>
+  <div class="progress fixed inset-x-0 top-0 z-[55] h-[2px]" aria-hidden="true"></div>
+
+  <!-- ============ NAV (floating glass pill) ============ -->
+  <header class="nav fixed inset-x-0 z-50" style="top: calc(env(safe-area-inset-top, 0px) + 14px)">
+    <div class="wrap">
+      <nav class="nav-pill mx-auto flex h-[60px] max-w-5xl items-center justify-between gap-4 rounded-full border border-transparent pl-5 pr-2" aria-label="Main">
+        <a href="#top" class="flex min-h-[44px] items-center gap-2" aria-label="Aster home">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.2 7 5.8 11.6 13 13-7.2 1.4-11.8 6-13 13-1.2-7-5.8-11.6-13-13 7.2-1.4 11.8-6 13-13z" class="fill-accent"/></svg>
+          <span class="text-[17px] font-semibold tracking-tight">Aster</span>
+        </a>
+        <ul class="hidden items-center gap-7 text-sm text-muted md:flex">
+          <li><a class="transition hover:text-ink" href="#features">Features</a></li>
+          <li><a class="transition hover:text-ink" href="#how">How it works</a></li>
+          <li><a class="transition hover:text-ink" href="#pricing">Pricing</a></li>
+          <li><a class="transition hover:text-ink" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="flex items-center gap-2">
+          <a href="#pricing" class="hidden px-3 text-sm text-muted transition hover:text-ink sm:inline">Log in</a>
+          <a href="#cta" class="btn-primary magnetic hidden !min-h-[44px] !px-5 text-sm sm:inline-flex">Start free</a>
+          <button class="menu-btn grid h-11 w-11 place-items-center rounded-full border border-ink/15 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-open" d="M4 8h16M4 16h16"/><path class="menu-close hidden" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div id="mobile-menu" class="mx-auto mt-2 hidden max-w-5xl rounded-3xl border border-ink/10 bg-base/95 p-5 backdrop-blur-xl md:hidden">
+        <ul class="flex flex-col text-lg font-medium">
+          <li><a class="block py-3" href="#features">Features</a></li>
+          <li><a class="block py-3" href="#how">How it works</a></li>
+          <li><a class="block py-3" href="#pricing">Pricing</a></li>
+          <li><a class="block py-3" href="#faq">FAQ</a></li>
+        </ul>
+        <a href="#cta" class="btn-primary mt-3 w-full">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="outline-none">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero relative isolate overflow-hidden pb-24 pt-36 md:pb-32 md:pt-44">
+      <canvas class="aurora pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
+      <div class="dots pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+      <div class="wrap text-center">
+        <a href="#how" class="h-in inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-muted backdrop-blur transition hover:border-ink/25 hover:text-ink">
+          <span class="rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">New</span>
+          Approval queues for every agent
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <h1 class="hero-title blur-in h-display mx-auto mt-8 max-w-5xl text-[clamp(2.6rem,6.4vw,5.6rem)]">
+          Hand off the <span class="serif-accent">busywork.</span><br />Keep moving.
+        </h1>
+
+        <p class="h-in mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink/75 md:text-xl">
+          Aster connects your inbox, docs and CRM to one AI agent. Describe the task in plain words — it does the steps and waits for your approval.
+        </p>
+
+        <!-- Signature: interactive prompt -->
+        <div class="hero-media mx-auto mt-12 max-w-3xl text-left">
+          <form class="ask flex items-center gap-2 rounded-[28px] bg-surface/90 p-2 pl-6 backdrop-blur" autocomplete="off">
+            <label for="task" class="sr-only">Describe a task for Aster</label>
+            <svg class="shrink-0 text-accent" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.2 7 5.8 11.6 13 13-7.2 1.4-11.8 6-13 13-1.2-7-5.8-11.6-13-13 7.2-1.4 11.8-6 13-13z" fill="currentColor"/></svg>
+            <input id="task" name="task" type="text" maxlength="140" placeholder="Ask Aster to handle something…" class="min-h-[52px] min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted/80 focus:outline-none md:text-lg" />
+            <button type="submit" class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-[rgb(var(--base))] transition hover:bg-white" aria-label="Run task">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="chips mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Example tasks">
+            <button type="button" class="chip" data-task="webinar" aria-pressed="true">Follow up after the webinar</button>
+            <button type="button" class="chip" data-task="invoices" aria-pressed="false">Chase unpaid invoices</button>
+            <button type="button" class="chip" data-task="monday" aria-pressed="false">Prep my Monday</button>
+          </div>
+
+          <figure class="run card mt-6 overflow-hidden shadow-[0_40px_120px_-50px_rgb(var(--accent)/0.6)]" aria-label="Example: Aster running a task">
+            <div class="flex items-center justify-between border-b border-ink/[0.08] px-5 py-3.5">
+              <div class="flex min-w-0 items-center gap-2.5 text-sm">
+                <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-glow opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-glow"></span></span>
+                <span class="run-status font-medium">Agent run</span>
+                <span class="run-id font-mono text-xs text-muted">#2418</span>
+              </div>
+              <button class="replay -my-2 min-h-[44px] rounded-full px-3 font-mono text-xs text-muted transition hover:bg-ink/5 hover:text-ink" type="button">Replay</button>
+            </div>
+            <div class="space-y-5 p-5 md:p-6">
+              <p class="prompt min-h-[1.6em] text-[15px] leading-relaxed text-ink">Follow up with everyone from Tuesday's webinar and update the CRM.</p>
+              <ol class="steps space-y-3.5 text-[15px] text-ink/90" aria-label="Agent steps" aria-live="polite">
+                <li class="step flex items-start gap-3"><span class="step-icon bg-glow/15 text-glow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Found <b class="font-medium text-ink">38 attendees</b> in the webinar export</span></li>
+                <li class="step flex items-start gap-3"><span class="step-icon bg-glow/15 text-glow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Matched <b class="font-medium text-ink">31 contacts</b> in your CRM, added 7 new</span></li>
+                <li class="step flex items-start gap-3"><span class="step-icon bg-glow/15 text-glow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Drafted <b class="font-medium text-ink">38 personal follow-ups</b> in your tone</span></li>
+                <li class="step flex items-start gap-3"><span class="step-icon border border-accent/60"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span></span><span>Waiting for your approval</span></li>
+              </ol>
+              <div class="result flex flex-col gap-3 rounded-2xl border border-ink/[0.06] bg-ink/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm"><span class="saved font-medium text-glow">2 h 40 min saved</span> <span class="ready text-muted">— ready to send</span></p>
+                <div class="flex gap-2">
+                  <button type="button" class="review min-h-[44px] rounded-full border border-ink/15 px-4 text-sm font-medium transition hover:bg-ink/5" aria-expanded="false" aria-controls="draft">Review</button>
+                  <button type="button" class="approve min-h-[44px] rounded-full bg-ink px-4 text-sm font-medium text-[rgb(var(--base))] transition hover:bg-white disabled:cursor-default disabled:opacity-60 disabled:hover:bg-ink">Approve all</button>
+                </div>
+              </div>
+              <div id="draft" class="draft hidden rounded-2xl border border-ink/[0.06] bg-base/60 p-4 text-sm">
+                <p class="flex justify-between gap-3 font-mono text-xs text-muted"><span>To: <span class="d-to">Priya N.</span></span><span class="d-count">1 of 38</span></p>
+                <p class="d-subject mt-3 font-medium">Thanks for joining Tuesday's webinar</p>
+                <p class="d-body mt-1.5 leading-relaxed text-muted">Hi Priya — you asked a great question about approval rules. Here's the recording and the 3-minute setup guide we promised.</p>
+              </div>
+            </div>
+          </figure>
+          <p class="mt-4 text-center text-xs text-muted">Interactive demo — type any task or pick an example.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGOS ============ -->
+    <section class="py-12" aria-label="Teams using Aster">
+      <p class="wrap mb-8 text-center text-sm text-muted">Trusted by teams that would rather be building</p>
+      <div class="marquee overflow-hidden">
+        <div class="track gap-16 pr-16 text-muted/70">
+          <!-- Fictional sample brands — replace with your customers' logos -->
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l10 18H2z"/></svg>Northwind</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-serif text-3xl italic">Halcyon</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-mono text-base uppercase tracking-[0.25em]">Parallel</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Quarry</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-medium tracking-tight">atlas<span class="text-accent">/</span>labs</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg>Pulsewave</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-serif text-3xl">Lumen &amp; Co</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 18H2z"/></svg>Northwind</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-serif text-3xl italic" aria-hidden="true">Halcyon</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-mono text-base uppercase tracking-[0.25em]" aria-hidden="true">Parallel</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Quarry</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-medium tracking-tight" aria-hidden="true">atlas<span class="text-accent">/</span>labs</span>
+          <span class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg>Pulsewave</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-serif text-3xl" aria-hidden="true">Lumen &amp; Co</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="py-24 md:py-32">
+      <div class="wrap">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="label">What Aster does</p>
+          <h2 class="blur-in h-section mt-5">One agent for the work that <span class="serif-accent">eats your week.</span></h2>
+        </div>
+
+        <div class="mt-16 grid gap-4 md:grid-cols-6 md:gap-5">
+          <article class="reveal spot card overflow-hidden p-7 md:col-span-4 md:p-9">
+            <h3 class="text-xl font-semibold tracking-tight">Inbox triage that actually triages</h3>
+            <p class="mt-3 max-w-md text-muted">Aster reads every new email, sorts what needs you, drafts the rest and files receipts where they belong.</p>
+            <ul class="mt-8 space-y-2.5">
+              <li class="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-ink/[0.07] bg-base/60 px-4 py-3">
+                <span class="min-w-0 truncate text-sm"><b class="font-medium">Contract renewal — Halcyon</b> <span class="hidden text-muted sm:inline">needs your signature</span></span>
+                <span class="shrink-0 rounded-full bg-accent/15 px-2.5 py-1 font-mono text-[11px] text-accent">FOR YOU</span>
+              </li>
+              <li class="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-ink/[0.07] bg-base/60 px-4 py-3">
+                <span class="min-w-0 truncate text-sm"><b class="font-medium">Can we move Thursday's call?</b> <span class="hidden text-muted sm:inline">reply drafted</span></span>
+                <span class="shrink-0 rounded-full bg-glow/10 px-2.5 py-1 font-mono text-[11px] text-glow">DRAFTED</span>
+              </li>
+              <li class="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-ink/[0.07] bg-base/60 px-4 py-3">
+                <span class="min-w-0 truncate text-sm"><b class="font-medium">Invoice #4471 — Quarry</b> <span class="hidden text-muted sm:inline">saved to Finance</span></span>
+                <span class="shrink-0 rounded-full bg-ink/10 px-2.5 py-1 font-mono text-[11px] text-muted">FILED</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="reveal spot card flex flex-col justify-between p-7 md:col-span-2 md:p-9">
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight">You stay in control</h3>
+              <p class="mt-3 text-muted">Nothing is sent, paid or deleted until you approve it. Set rules once — Aster follows them.</p>
+            </div>
+            <div class="mt-8 space-y-3">
+              <div class="flex items-center justify-between gap-3 rounded-2xl bg-base/60 px-4 py-3 text-sm"><span>Auto-send replies</span><span class="toggle !h-6 !w-11 pointer-events-none" aria-hidden="true"></span></div>
+              <div class="flex items-center justify-between gap-3 rounded-2xl bg-base/60 px-4 py-3 text-sm"><span>Ask before paying</span><span class="toggle !h-6 !w-11 pointer-events-none" aria-checked="true" aria-hidden="true"></span></div>
+            </div>
+          </article>
+
+          <article class="reveal spot card p-7 md:col-span-2 md:p-9">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight">Docs, written for you</h3>
+            <p class="mt-3 text-muted">Meeting notes, proposals and weekly updates — drafted from what actually happened.</p>
+          </article>
+          <article class="reveal spot card p-7 md:col-span-2 md:p-9">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l2 8M15.5 7.5l-2 8M9 6h6"/></svg>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight">Works with your stack</h3>
+            <p class="mt-3 text-muted">Email, calendar, docs, CRM and team chat. Connect in a click, disconnect anytime.</p>
+          </article>
+          <article class="reveal spot card p-7 md:col-span-2 md:p-9">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight">Private by default</h3>
+            <p class="mt-3 text-muted">Role-based access, a full audit log, and your data is never used to train models.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="relative py-24 md:py-32">
+      <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
+        <div class="min-w-0 lg:sticky lg:top-32 lg:self-start">
+          <p class="label">How it works</p>
+          <h2 class="blur-in h-section mt-5">Three steps. Then it's just <span class="serif-accent">a habit.</span></h2>
+          <p class="reveal mt-6 max-w-md text-lg text-muted">Most teams hand Aster their first real task within 10 minutes of signing up.</p>
+        </div>
+
+        <ol class="steps-list relative min-w-0 space-y-5 pl-14">
+          <span class="absolute bottom-6 left-[21px] top-6 w-px bg-ink/10" aria-hidden="true"></span>
+          <span class="rail absolute bottom-6 left-[21px] top-6 w-px bg-gradient-to-b from-accent to-glow" aria-hidden="true"></span>
+          <li class="reveal spot card relative p-7 md:p-8">
+            <span class="absolute -left-14 top-7 grid h-11 w-11 place-items-center rounded-full border border-accent/40 bg-base font-mono text-sm text-accent">1</span>
+            <h3 class="text-lg font-semibold tracking-tight">Connect your tools</h3>
+            <p class="mt-2 text-muted">Sign in to email, calendar and CRM. Aster only gets the access you give it.</p>
+          </li>
+          <li class="reveal spot card relative p-7 md:p-8">
+            <span class="absolute -left-14 top-7 grid h-11 w-11 place-items-center rounded-full border border-accent/40 bg-base font-mono text-sm text-accent">2</span>
+            <h3 class="text-lg font-semibold tracking-tight">Describe the task</h3>
+            <p class="mt-2 text-muted">Write it like you'd ask a teammate: "Chase unpaid invoices older than 30 days."</p>
+          </li>
+          <li class="reveal spot card relative p-7 md:p-8">
+            <span class="absolute -left-14 top-7 grid h-11 w-11 place-items-center rounded-full bg-ink font-mono text-sm text-[rgb(var(--base))]">3</span>
+            <h3 class="text-lg font-semibold tracking-tight">Approve and move on</h3>
+            <p class="mt-2 text-muted">Review the plan, tap approve, and get back to the work only you can do.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wrap">
+        <dl class="mt-24 grid gap-px overflow-hidden rounded-3xl border border-ink/[0.08] bg-ink/[0.08] sm:grid-cols-3">
+          <div class="bg-base p-8 md:p-10">
+            <dt class="text-sm text-muted">Hours saved per person, per week</dt>
+            <dd class="mt-3 text-6xl font-semibold tracking-[-0.05em] tabular-nums"><span class="count" data-to="11">11</span><span class="serif-accent ml-1 text-5xl">h</span></dd>
+          </div>
+          <div class="bg-base p-8 md:p-10">
+            <dt class="text-sm text-muted">Drafts approved on the first try</dt>
+            <dd class="mt-3 text-6xl font-semibold tracking-[-0.05em] tabular-nums"><span class="count" data-to="94">94</span><span class="serif-accent ml-1 text-5xl">%</span></dd>
+          </div>
+          <div class="bg-base p-8 md:p-10">
+            <dt class="text-sm text-muted">Minutes to set up</dt>
+            <dd class="mt-3 text-6xl font-semibold tracking-[-0.05em] tabular-nums"><span class="count" data-to="3">3</span><span class="serif-accent ml-1 text-5xl">min</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="py-24 md:py-32">
+      <div class="wrap">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="label">Pricing</p>
+          <h2 class="blur-in h-section mt-5">Pay for the agent, <span class="serif-accent">not the seat count.</span></h2>
+          <div class="mt-8 inline-flex items-center gap-3 text-sm">
+            <span>Monthly</span>
+            <button type="button" class="toggle billing" role="switch" aria-checked="false" aria-label="Bill yearly"></button>
+            <span>Yearly <span class="ml-1 rounded-full bg-glow/10 px-2 py-0.5 font-mono text-[11px] text-glow">-20%</span></span>
+          </div>
+        </div>
+
+        <div class="mx-auto mt-14 grid max-w-6xl gap-5 lg:grid-cols-3">
+          <article class="reveal spot card flex flex-col p-8">
+            <h3 class="text-lg font-semibold">Starter</h3>
+            <p class="mt-2 text-sm text-muted">For trying Aster on your own work.</p>
+            <p class="mt-8 flex items-baseline gap-1"><span class="text-5xl font-semibold tracking-[-0.04em] tabular-nums">$<span class="price" data-monthly="0" data-yearly="0">0</span></span><span class="text-muted">/month</span></p>
+            <ul class="mb-10 mt-8 space-y-3 text-sm">
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>50 agent tasks a month</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Email and calendar</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Approval for every action</li>
+            </ul>
+            <a href="#cta" class="btn-ghost mt-auto">Start free</a>
+          </article>
+
+          <article class="reveal featured relative flex flex-col rounded-3xl p-8 shadow-[0_40px_120px_-50px_rgb(var(--accent)/0.7)]">
+            <span class="absolute -top-3 left-8 rounded-full bg-ink px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[rgb(var(--base))]">Most popular</span>
+            <h3 class="text-lg font-semibold">Pro</h3>
+            <p class="mt-2 text-sm text-muted">For people who live in their inbox.</p>
+            <p class="mt-8 flex items-baseline gap-1"><span class="text-5xl font-semibold tracking-[-0.04em] tabular-nums">$<span class="price" data-monthly="24" data-yearly="19">24</span></span><span class="text-muted">/month</span></p>
+            <ul class="mb-10 mt-8 space-y-3 text-sm">
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Unlimited agent tasks</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Docs, CRM and chat integrations</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Custom rules and auto-approve</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Priority support</li>
+            </ul>
+            <a href="#cta" class="btn-primary magnetic mt-auto">Start 14-day trial</a>
+          </article>
+
+          <article class="reveal spot card flex flex-col p-8">
+            <h3 class="text-lg font-semibold">Team</h3>
+            <p class="mt-2 text-sm text-muted">For teams sharing one agent.</p>
+            <p class="mt-8 flex items-baseline gap-1"><span class="text-5xl font-semibold tracking-[-0.04em] tabular-nums">$<span class="price" data-monthly="79" data-yearly="63">79</span></span><span class="text-muted">/month</span></p>
+            <ul class="mb-10 mt-8 space-y-3 text-sm">
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Everything in Pro, for 10 people</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Shared approval queues</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0 text-glow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Audit log and admin roles</li>
+            </ul>
+            <a href="#cta" class="btn-ghost mt-auto">Talk to us</a>
+          </article>
+        </div>
+        <p class="mt-8 text-center text-sm text-muted" aria-live="polite"><span class="billing-note">Billed monthly.</span> Prices in USD.</p>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="py-24 md:py-32" aria-labelledby="t-title">
+      <div class="wrap">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="label">From early teams</p>
+          <h2 id="t-title" class="blur-in h-section mt-5">Less inbox. More <span class="serif-accent">Tuesday afternoons.</span></h2>
+        </div>
+        <!-- Sample quotes — replace with your real customers' words -->
+        <div class="mt-16 grid gap-5 md:grid-cols-3">
+          <figure class="reveal spot card flex flex-col p-8">
+            <blockquote class="font-serif text-2xl leading-snug">"I used to spend Monday mornings on follow-ups. Now I approve a list over coffee and I'm done."</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3 pt-8 text-sm">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-accent/15 font-mono text-xs text-accent" aria-hidden="true">MR</span>
+              <span><b class="block font-medium">Maya R.</b><span class="text-muted">Head of Ops, Northwind</span></span>
+            </figcaption>
+          </figure>
+          <figure class="reveal spot card flex flex-col p-8">
+            <blockquote class="font-serif text-2xl leading-snug">"The approval step is why we trusted it. It never sends anything I haven't seen."</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3 pt-8 text-sm">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-glow/10 font-mono text-xs text-glow" aria-hidden="true">DK</span>
+              <span><b class="block font-medium">Daniel K.</b><span class="text-muted">Founder, Quarry</span></span>
+            </figcaption>
+          </figure>
+          <figure class="reveal spot card flex flex-col p-8">
+            <blockquote class="font-serif text-2xl leading-snug">"Our CRM is finally up to date, and nobody on the team had to touch it."</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3 pt-8 text-sm">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-accent/15 font-mono text-xs text-accent" aria-hidden="true">SA</span>
+              <span><b class="block font-medium">Sara A.</b><span class="text-muted">Sales Lead, Halcyon</span></span>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="mt-6 text-center text-xs text-muted">Sample testimonials for demo purposes.</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="py-24 md:py-32">
+      <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-24">
+        <div class="min-w-0">
+          <p class="label">FAQ</p>
+          <h2 class="blur-in h-section mt-5">Good questions, <span class="serif-accent">straight answers.</span></h2>
+          <p class="reveal mt-6 text-muted">Still unsure? <a href="#cta" class="text-accent underline-offset-4 hover:underline">Email the team</a> — a human replies within a day.</p>
+        </div>
+        <div class="min-w-0 divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
+          <details class="py-6" open>
+            <summary class="flex items-center justify-between gap-6 text-lg font-medium">Will Aster send emails without asking me?<span class="plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-accent" aria-hidden="true">+</span></summary>
+            <p class="mt-4 max-w-2xl text-muted">No. Every action waits in your approval queue by default. You can turn on auto-approve for specific rules — like filing receipts — whenever you're ready.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6 text-lg font-medium">Which tools does it connect to?<span class="plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-accent" aria-hidden="true">+</span></summary>
+            <p class="mt-4 max-w-2xl text-muted">Email, calendar, cloud docs, the most common CRMs and team chat. New integrations ship every month.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6 text-lg font-medium">Is my data used to train AI models?<span class="plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-accent" aria-hidden="true">+</span></summary>
+            <p class="mt-4 max-w-2xl text-muted">Never. Your data is used only to complete your tasks, and you can delete it at any time from settings.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6 text-lg font-medium">Can I cancel anytime?<span class="plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-accent" aria-hidden="true">+</span></summary>
+            <p class="mt-4 max-w-2xl text-muted">Yes. Cancel in two clicks and keep access until the end of your billing period.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6 text-lg font-medium">Do you offer discounts for startups?<span class="plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-accent" aria-hidden="true">+</span></summary>
+            <p class="mt-4 max-w-2xl text-muted">Teams under two years old get 50% off Pro for their first year. Mention it when you sign up.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section id="cta" class="relative isolate overflow-hidden py-28 md:py-36">
+      <div class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[min(1000px,95vw)] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[90px]" style="background: radial-gradient(closest-side, rgb(var(--accent) / .55), rgb(var(--glow) / .25) 55%, transparent)" aria-hidden="true"></div>
+      <div class="wrap text-center">
+        <h2 class="blur-in h-display mx-auto max-w-4xl text-[clamp(2.4rem,5.6vw,4.8rem)]">Give your team <span class="serif-accent">its Tuesday back.</span></h2>
+        <p class="reveal mx-auto mt-6 max-w-xl text-lg text-muted">Start free with 50 tasks. No card, no sales call.</p>
+        <form class="signup reveal mx-auto mt-10 flex max-w-lg flex-col gap-3 rounded-[28px] sm:flex-row sm:rounded-full sm:border sm:border-ink/15 sm:bg-surface/80 sm:p-1.5 sm:backdrop-blur" novalidate>
+          <label for="email" class="sr-only">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required class="min-h-[52px] min-w-0 flex-1 rounded-full border border-ink/15 bg-surface px-6 text-ink placeholder:text-muted/70 focus:outline-none sm:border-0 sm:bg-transparent" />
+          <button type="submit" class="btn-primary magnetic">Start free</button>
+        </form>
+        <p class="form-status mt-4 min-h-[1.5em] text-sm" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="overflow-hidden border-t border-ink/[0.08] pt-20">
+    <div class="wrap grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div class="col-span-2 min-w-0 md:col-span-1">
+        <a href="#top" class="flex items-center gap-2" aria-label="Aster home">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.2 7 5.8 11.6 13 13-7.2 1.4-11.8 6-13 13-1.2-7-5.8-11.6-13-13 7.2-1.4 11.8-6 13-13z" class="fill-accent"/></svg>
+          <span class="text-[17px] font-semibold">Aster</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm text-muted">AI agents that handle the busywork — and always ask first.</p>
+      </div>
+      <nav aria-label="Product"><p class="text-sm font-medium">Product</p>
+        <ul class="mt-4 space-y-3 text-sm text-muted"><li><a class="hover:text-ink" href="#features">Features</a></li><li><a class="hover:text-ink" href="#pricing">Pricing</a></li><li><a class="hover:text-ink" href="#faq">FAQ</a></li></ul></nav>
+      <nav aria-label="Company"><p class="text-sm font-medium">Company</p>
+        <ul class="mt-4 space-y-3 text-sm text-muted"><li><a class="hover:text-ink" href="#top">About</a></li><li><a class="hover:text-ink" href="#top">Careers</a></li><li><a class="hover:text-ink" href="#cta">Contact</a></li></ul></nav>
+      <nav aria-label="Legal"><p class="text-sm font-medium">Legal</p>
+        <ul class="mt-4 space-y-3 text-sm text-muted"><li><a class="hover:text-ink" href="#top">Privacy</a></li><li><a class="hover:text-ink" href="#top">Terms</a></li><li><a class="hover:text-ink" href="#top">Security</a></li></ul></nav>
+    </div>
+    <div class="wrap mt-16">
+      <div class="flex flex-col gap-3 border-t border-ink/[0.08] py-6 text-sm text-muted sm:flex-row sm:justify-between">
+        <p>© <span class="year">2026</span> Aster Inc. All rights reserved.</p>
+        <p>Made for people with better things to do.</p>
+      </div>
+    </div>
+    <div class="wordmark-wrap wrap select-none text-center" aria-hidden="true">
+      <p class="wordmark font-semibold" data-text="aster">aster</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
